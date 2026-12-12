@@ -18,8 +18,7 @@ export const portfolioData = {
     email: 'shatakgarg@gmail.com',
     linkedinUrl: 'https://www.linkedin.com/in/shatakgarg',
     linkedinDisplay: 'linkedin.com/in/shatakgarg',
-    // Drop a portrait image into public/assets/images/profile.jpg and set to 'assets/images/profile.jpg'
-    profilePhoto: null,
+    profilePhoto: 'assets/aistudio/IMG_0470_144788d7.JPG',
     profilePhotoAlt: 'Portrait of Shatak Garg, Hospital Operations & Quality Executive',
     resumeFile: 'assets/Shatak_Garg_CV.pdf',
     resumeDownloadName: 'Shatak_Garg_CV.pdf',

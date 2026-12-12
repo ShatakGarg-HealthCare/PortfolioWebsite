@@ -94,60 +94,63 @@ export default function Hero({ personal, hero }) {
             </div>
           </div>
 
-          {/* Right Column: Professional Portrait or Intentional Executive Dossier Frame */}
+          {/* Right Column: Executive Profile Card with Circular Portrait */}
           <div className="lg:col-span-5 flex">
             <div className="relative w-full min-h-[340px] lg:h-full rounded-xl overflow-hidden border border-[var(--border-hairline)] flex flex-col justify-between portrait-dossier-bg text-white">
-              {showPhoto ? (
-                <img
-                  src={photoHref}
-                  alt={personal.profilePhotoAlt}
-                  referrerPolicy="no-referrer"
-                  onError={() => setPhotoError(true)}
-                  className="h-full w-full object-cover object-top"
-                />
-              ) : (
-                <div className="flex h-full flex-col justify-between p-7 sm:p-8">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <p className="text-xs font-medium text-slate-300">Executive Profile</p>
-                      <p className="mt-1 text-sm font-semibold text-white">
-                        {personal.location}
-                      </p>
-                    </div>
-                    <span className="tabular-metric text-xs text-slate-300">
-                      MBA 2026
-                    </span>
+              <div className="flex h-full flex-col justify-between p-7 sm:p-8">
+                <div className="flex items-start justify-between gap-4">
+                  <div>
+                    <p className="text-xs font-medium text-slate-300">Executive Profile</p>
+                    <p className="mt-1 text-sm font-semibold text-white">
+                      {personal.location}
+                    </p>
                   </div>
+                  <span className="tabular-metric text-xs text-slate-300">
+                    MBA 2026
+                  </span>
+                </div>
 
-                  {/* Editorial Monogram Centerpiece (auto-replaced when profilePhoto is set) */}
-                  <div className="my-8 flex flex-col items-center justify-center text-center">
-                    <div className="flex h-28 w-28 items-center justify-center rounded-full border border-white/25 bg-white/8">
+                {/* Circular Portrait Centerpiece (falls back to SG monogram if unavailable) */}
+                <div className="my-6 flex flex-col items-center justify-center text-center">
+                  <div className="flex h-36 w-36 items-center justify-center overflow-hidden rounded-full border-2 border-white/30 bg-white/10 shadow-sm">
+                    {showPhoto ? (
+                      <img
+                        src={photoHref}
+                        alt={personal.profilePhotoAlt}
+                        loading="eager"
+                        decoding="async"
+                        fetchPriority="high"
+                        referrerPolicy="no-referrer"
+                        onError={() => setPhotoError(true)}
+                        className="h-full w-full object-cover object-[50%_28%] scale-[3.5] origin-center"
+                      />
+                    ) : (
                       <span
                         className="text-4xl font-semibold tracking-tight text-white"
                         style={{ fontFamily: 'var(--font-serif)' }}
                       >
                         {personal.initials}
                       </span>
-                    </div>
-                    <p className="mt-4 text-base font-semibold text-white">
-                      {personal.fullName}
-                    </p>
-                    <p className="mt-1 text-xs text-slate-300">
-                      {personal.qualificationLine}
-                    </p>
+                    )}
                   </div>
-
-                  {/* Target Roles Summary anchored inside frame */}
-                  <div className="border-t border-white/15 pt-4">
-                    <p className="text-xs font-medium text-slate-300 mb-2">
-                      Target Functional Roles
-                    </p>
-                    <p className="text-xs leading-relaxed text-slate-100">
-                      {hero.targetRoles.join('  ·  ')}
-                    </p>
-                  </div>
+                  <p className="mt-4 text-base font-semibold text-white">
+                    {personal.fullName}
+                  </p>
+                  <p className="mt-1 text-xs text-slate-300">
+                    {personal.qualificationLine}
+                  </p>
                 </div>
-              )}
+
+                {/* Target Roles Summary anchored inside frame */}
+                <div className="border-t border-white/15 pt-4">
+                  <p className="text-xs font-medium text-slate-300 mb-2">
+                    Target Functional Roles
+                  </p>
+                  <p className="text-xs leading-relaxed text-slate-100">
+                    {hero.targetRoles.join('  ·  ')}
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </div>

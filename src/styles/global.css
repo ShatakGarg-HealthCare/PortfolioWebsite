@@ -1,0 +1,101 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: 'Manrope', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+:root {
+  /* Light Theme (Default) — User-specified Executive Healthcare Palette */
+  --bg-canvas: #F8F9FA;
+  --bg-surface: #EEF1F4;
+  --bg-elevated: #FFFFFF;
+  --text-primary: #202124;
+  --text-secondary: #6B7280;
+  --text-tertiary: #4B5563;
+  --accent-primary: #243B53;
+  --accent-hover: #1B2D40;
+  --accent-text-on-fill: #FFFFFF;
+  --accent-tint: rgba(36, 59, 83, 0.06);
+  --border-hairline: #E5E7EB;
+  --border-strong: #D1D5DB;
+  --nav-bg: rgba(248, 249, 250, 0.9);
+  --shadow-subtle: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 16px rgba(15, 23, 42, 0.03);
+}
+
+.dark {
+  /* Dark Theme — Slate Navy Editorial with Optical Contrast Compensation */
+  --bg-canvas: #0B1117;
+  --bg-surface: #121A23;
+  --bg-elevated: #16212D;
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-tertiary: #CBD5E1;
+  --accent-primary: #8AB4D8;
+  --accent-hover: #A5C8E4;
+  --accent-text-on-fill: #0B1117;
+  --accent-tint: rgba(138, 180, 216, 0.1);
+  --border-hairline: #223040;
+  --border-strong: #324459;
+  --nav-bg: rgba(11, 17, 23, 0.9);
+  --shadow-subtle: 0 1px 2px rgba(0, 0, 0, 0.28), 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    line-height: 1.65;
+    overflow-x: hidden;
+    transition: background-color 200ms ease, color 200ms ease;
+  }
+
+  .dark body {
+    letter-spacing: 0.008em;
+  }
+
+  section[id] {
+    scroll-margin-top: 5.25rem;
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--text-primary);
+    text-wrap: balance;
+    letter-spacing: -0.02em;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

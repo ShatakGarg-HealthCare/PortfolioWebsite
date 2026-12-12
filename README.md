@@ -59,7 +59,7 @@ A static, minimalist personal portfolio built with **React.js (JavaScript/JSX)**
    ```
 3. Run unit tests:
    ```bash
-   npx tsx --test src/utils/portfolioUtils.test.js
+   node --test src/utils/portfolioUtils.test.js
    ```
 4. Build the production bundle:
    ```bash
